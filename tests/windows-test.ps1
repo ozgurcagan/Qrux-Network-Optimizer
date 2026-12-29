@@ -1,6 +1,7 @@
 # Gercek bir Windows'ta calisir ve ayar degistirir. Kendi bilgisayarinda degil, GitHub Actions'ta kullan.
 param([string]$Exe = ".\QruxNetworkOptimizer.exe")
 $ErrorActionPreference = "Stop"
+trap { Write-Host "::error::satir $($_.InvocationInfo.ScriptLineNumber): $($_.Exception.Message -replace '\r?\n', ' ')"; exit 1 }
 if (-not $env:GITHUB_ACTIONS) { throw "Bu test yalniz GitHub Actions icin." }
 
 $profileKey = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile"

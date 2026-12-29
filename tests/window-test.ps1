@@ -1,6 +1,7 @@
 # Pencereyi acar, dugmelere basar ve kayit defterini kontrol eder. Yalniz GitHub Actions icin.
 param([string]$Exe = ".\QruxNetworkOptimizer.exe")
 $ErrorActionPreference = "Stop"
+trap { Write-Host "::error::satir $($_.InvocationInfo.ScriptLineNumber): $($_.Exception.Message -replace '\r?\n', ' ')"; exit 1 }
 if (-not $env:GITHUB_ACTIONS) { throw "Bu test yalniz GitHub Actions icin." }
 
 Add-Type @"
