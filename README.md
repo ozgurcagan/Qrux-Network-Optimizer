@@ -4,6 +4,8 @@ Windows'un birkaç ağ ve oyun ayarını değiştiren, sonra tek seçenekle eski
 
 *A small Windows program that changes a few network and gaming settings and can put them back. English summary below.*
 
+<img src="docs/pencere.png" width="480" alt="Program penceresi: ağ ve sistem ayarları, şu anki değerleri ve anahtarları">
+
 > Bu araç mucize vaat etmez. Ping'in çoğu internet hattına ve sunucunun uzaklığına bağlıdır, bir ayar bunu değiştiremez. Fark görüp görmediğini kendin ölç.
 
 ## Ne değiştirir
@@ -56,7 +58,7 @@ Yönetici komut satırından çalıştır. Hata olursa çıkış kodu 1 olur.
 
 Her değişiklikte [GitHub Actions](.github/workflows/build.yml) programı derler ve bir Windows sunucusunda dener. [Biri](tests/windows-test.ps1) komut satırından ayarları uygulayıp geri alır ve ilk hâliyle karşılaştırır, [öteki](tests/window-test.ps1) pencereyi açıp düğmelere basar.
 
-**Henüz denenmedi:** Windows 10 ya da 11 yüklü gerçek bir ev bilgisayarında, yönetici izni ekranıyla ve Wi-Fi'da. Ping ya da FPS kazancı da ölçülmedi. Bir sorun görürsen [Issues](https://github.com/ozgurcagan/Qrux-Network-Optimizer/issues) bölümüne yaz.
+**Henüz denenmedi:** Windows 10 ya da 11 yüklü gerçek bir ev bilgisayarında, yönetici izni ekranıyla ve Wi-Fi'da. Test sunucusu ping yanıtı almadığı için ping testinin sonucu da orada doğrulanamadı. Ping ya da FPS kazancı ölçülmedi. Bir sorun görürsen [Issues](https://github.com/ozgurcagan/Qrux-Network-Optimizer/issues) bölümüne yaz.
 
 ## English
 
