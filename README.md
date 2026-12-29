@@ -35,7 +35,7 @@ Menüde ayrıca ping testi ve şu anki değerleri gösteren bir seçenek var.
 
 ## Kurulum
 
-1. [Releases](https://github.com/ozgurcagan/Qrux-Network-Optimizer/releases/latest) sayfasından `QruxNetworkOptimizer.exe` dosyasını indir.
+1. [Releases](https://github.com/ozgurcagan/Qrux-Network-Optimizer/releases/latest) sayfasından `QruxNetworkOptimizer.exe` dosyasını indir. Bu sayfa 2.0.0 sürümünü anlatır, 1.2.2 ve öncesi yedek almaz.
 2. Sağ tıkla, **Yönetici olarak çalıştır**'ı seç.
 
 Dosya dijital olarak imzalı değil, bu yüzden SmartScreen uyarı verebilir. İndirdiğin dosyayı yanındaki `.sha256` ile karşılaştırabilir ya da kendin derleyebilirsin (MinGW-w64):
@@ -62,4 +62,4 @@ Run as administrator and pick an option: network settings (throttling index, QoS
 
 Every old value is saved under `HKLM\SOFTWARE\QruxNetworkOptimizer\Backup` before it changes, and undo restores exactly that, including manually set DNS servers. If a backup can't be written, the setting is left alone. Each step is read back and errors are reported.
 
-If you used version 1.x, run option 5 once first, because that version kept no backup. It also clears manually set DNS.
+This page describes version 2.0.0. If you used version 1.x, run option 5 once first, because that version kept no backup. It also clears manually set DNS.
