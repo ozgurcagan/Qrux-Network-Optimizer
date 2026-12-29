@@ -8,7 +8,9 @@ $profileKey = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\Sys
 $gamesKey = "$profileKey\Tasks\Games"
 $qosKey = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Psched"
 $backupKey = "HKLM:\SOFTWARE\QruxNetworkOptimizer"
-$adapters = @(Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq "Up" })
+# Get-NetIPConfiguration, ayni adli iki sanal karti olan makinelerde hata veriyor.
+$adapters = @(Get-NetRoute -DestinationPrefix "0.0.0.0/0" | Select-Object -ExpandProperty InterfaceIndex -Unique |
+    ForEach-Object { Get-NetAdapter -InterfaceIndex $_ } | Where-Object Status -eq "Up")
 $passed = 0
 
 function Value($key, $name) {
@@ -31,7 +33,7 @@ function Snapshot {
         else { $lines += "$name=yok" }
     }
     foreach ($a in $adapters) {
-        $key = "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\$($a.NetAdapter.InterfaceGuid)"
+        $key = "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\$($a.InterfaceGuid)"
         $dns = Value $key NameServer
         if ($dns -eq "yok") { $dns = "" }
         $lines += "dns=$dns"

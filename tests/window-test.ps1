@@ -33,7 +33,7 @@ Set-ItemProperty $key NetworkThrottlingIndex 25 -Type DWord
 Set-ItemProperty $key SystemResponsiveness 30 -Type DWord
 Set-Service DiagTrack -StartupType Automatic
 Start-Service DiagTrack
-$index = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway })[0].InterfaceIndex
+$index = @(Get-NetRoute -DestinationPrefix "0.0.0.0/0")[0].InterfaceIndex
 function Dns { return (Get-DnsClientServerAddress -InterfaceIndex $index -AddressFamily IPv4).ServerAddresses -join "," }
 $dns = Dns
 
