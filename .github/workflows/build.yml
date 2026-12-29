@@ -26,6 +26,11 @@ jobs:
         shell: pwsh
         run: ./tests/windows-test.ps1 -Exe ./QruxNetworkOptimizer.exe
 
+      - name: Click through the window
+        shell: pwsh
+        timeout-minutes: 5
+        run: ./tests/window-test.ps1 -Exe ./QruxNetworkOptimizer.exe
+
       - name: Checksum
         shell: pwsh
         run: |

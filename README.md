@@ -54,7 +54,9 @@ Yönetici komut satırından çalıştır. Hata olursa çıkış kodu 1 olur.
 
 ## Test
 
-Her değişiklikte [GitHub Actions](.github/workflows/build.yml) programı derler ve bir Windows sunucusunda dener: ayarları uygular, geri alır ve bilgisayarın ilk hâline döndüğünü tek tek karşılaştırır. Test [tests/windows-test.ps1](tests/windows-test.ps1) içinde. Ping ya da FPS kazancı ölçülmüyor.
+Her değişiklikte [GitHub Actions](.github/workflows/build.yml) programı derler ve bir Windows sunucusunda dener. [Biri](tests/windows-test.ps1) komut satırından ayarları uygulayıp geri alır ve ilk hâliyle karşılaştırır, [öteki](tests/window-test.ps1) pencereyi açıp düğmelere basar.
+
+**Henüz denenmedi:** Windows 10 ya da 11 yüklü gerçek bir ev bilgisayarında, yönetici izni ekranıyla ve Wi-Fi'da. Ping ya da FPS kazancı da ölçülmedi. Bir sorun görürsen [Issues](https://github.com/ozgurcagan/Qrux-Network-Optimizer/issues) bölümüne yaz.
 
 ## English
 
@@ -63,3 +65,5 @@ Open it, allow administrator rights, switch on what you want and press Apply: ne
 Every old value is saved under `HKLM\SOFTWARE\QruxNetworkOptimizer\Backup` before it changes, and undo restores exactly that, including manually set DNS servers. If a backup can't be written, the setting is left alone. Each step is read back and errors are reported.
 
 This page describes version 2.1.0. If you used version 1.x, press Windows defaults once first, because that version kept no backup. It also clears manually set DNS.
+
+Each change is tested on a GitHub Windows server, from the command line and by clicking through the window. It has not been tested yet on a real Windows 10 or 11 home computer with the administrator prompt or on Wi-Fi.
