@@ -79,13 +79,18 @@ Set-ItemProperty $gamesKey Priority 3 -Type DWord
 New-Item $qosKey -Force | Out-Null
 Set-ItemProperty $qosKey NonBestEffortLimit 15 -Type DWord
 Set-DnsClientServerAddress -InterfaceIndex $adapters[0].InterfaceIndex -ServerAddresses "8.8.8.8", "8.8.4.4"
+Set-Service DiagTrack -StartupType Automatic
+Set-Service WSearch -StartupType AutomaticDelayedStart
+Start-Service DiagTrack, WSearch
 $custom = Snapshot
+Check "servisler testten once calisiyor" ($custom -match "DiagTrack=Auto,False,Running; WSearch=Auto,True,Running") $true
 Write-Host "Ozel ayarlar: $custom"
 foreach ($i in 1, 2) {
     Check "ag, $i. kez" (Run "--network") 0
     Check "sistem, $i. kez" (Run "--system") 0
 }
-Check "ayarlar gercekten degisti" ((Snapshot) -ne $custom) $true
+Check "servisler kapandi" ((Snapshot) -match "DiagTrack=Disabled,\w+,Stopped; WSearch=Disabled,\w+,Stopped") $true
+Check "ozel ayarlar degisti" ((Snapshot) -match "throttling=4294967295; responsiveness=10; games=6; qos=0;") $true
 Check "geri alma" (Run "--undo") 0
 Check "ozel ayarlar geri geldi" (Snapshot) $custom
 
@@ -102,4 +107,5 @@ Check "varsayilan qos" (Test-Path $qosKey) $false
 Check "durum" (Run "--status") 0
 Check "bilinmeyen secenek" (Run "--yok") 2
 
-Write-Host "::notice::Windows testi gecti: $passed kontrol. Baslangic: $first"
+Write-Host "::notice::Windows testi gecti: $passed kontrol. Ozel ayarlar: $custom"
+exit 0
