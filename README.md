@@ -1,35 +1,65 @@
-# Qrux-Network-Optimizer
+# Qrux Network Optimizer
 
-Piyasada "Pinginizi 0'a indirir", "FPS'inizi 5 kat artırır" gibi asılsız vaatlerde bulunan kapalı kaynaklı ve ne yaptığı belirsiz yazılımlara karşı geliştirilmiş, **tamamen şeffaf ve açık kaynaklı** bir sistem & ağ optimizasyon aracıdır.
+Windows'un birkaç ağ ve oyun ayarını değiştiren, sonra tek seçenekle eski hâline döndüren küçük bir konsol aracı. Bütün kod tek dosyada ([main.cpp](main.cpp)), çalıştırmadan önce ne yaptığını okuyabilirsin.
 
-Bu araç sihir yapmaz. Sadece Windows işletim sisteminin varsayılan ağ kısıtlamalarını kaldırır, gereksiz arka plan servislerini durdurur ve donanım gücünüzü oyunlara odaklar. Ne eksik, ne fazla.
+*A small Windows console tool that changes a few network and gaming settings and can put them back. English summary below.*
 
-## ⚙️ Temel Özellikler
+> Bu araç mucize vaat etmez. Ping'in çoğu internet hattına ve sunucunun uzaklığına bağlıdır, bir ayar bunu değiştiremez. Fark görüp görmediğini kendin ölç.
 
-* **🌐 Maksimum Ağ Optimizasyonu:** Windows Network Throttling (Ağ Darboğazı) kısıtlamalarını kaldırır. QoS bant genişliği rezervini (%20) sıfırlar. PowerShell kullanarak aktif ağ bağdaştırıcınızı dinamik olarak tespit eder ve en düşük gecikmeli Cloudflare (1.1.1.1) DNS sunucularına yönlendirir.
-* **⚡ Sistem ve FPS Optimizasyonu:** Arka planda işlemciyi ve diski yoran Windows Telemetri (`DiagTrack`) ve Arama Dizin (`WSearch`) servislerini durdurur. İşletim sisteminin donanım önceliğini (CPU/GPU) oyunlara tahsis eder.
-* **📊 Gerçek Zamanlı Ping Testi:** Yaptığınız ağ optimizasyonunun işe yarayıp yaramadığını sistem içinden canlı olarak test edebilmenizi sağlayan şeffaf doğrulama modülü.
-* **🛡️ %100 Geri Dönülebilirlik:** Programda yapılan tüm değişiklikler tek bir tuşla ("Güvenli Moda Dön") Windows'un varsayılan fabrika ayarlarına geri döndürülebilir. Sistemde kalıcı bir hasar veya geri alınamaz bir kayıt bırakmaz.
+## Ne değiştirir
 
-## 🚀 Nasıl Kullanılır?
+| Seçenek | Ayar | Yeni değer |
+|---|---|---|
+| **1. Ağ** | `NetworkThrottlingIndex`: ses ya da video çalarken Windows'un ağ trafiğine koyduğu sınır | sınırsız |
+| | `NonBestEffortLimit`: öncelikli trafiğe ayrılabilen bant genişliği | 0 |
+| | DNS: internete çıkan kablolu ve Wi-Fi kartlar | 1.1.1.1 ve 1.0.0.1 |
+| | DNS önbelleği | temizlenir |
+| **2. Sistem** | `SystemResponsiveness`: arka plan işlerine ayrılan işlemci payı | 10 |
+| | `Tasks\Games\Priority`: oyun görevinin önceliği | 6 |
+| | `DiagTrack` (telemetri) ve `WSearch` (arama dizini) servisleri | kapalı |
 
-Kod derlemekle uğraşmak istemeyen son kullanıcılar için:
+Menüde ayrıca ping testi ve şu anki değerleri gösteren bir seçenek var.
 
-1.  Bu sayfanın sağ tarafındaki **[Releases]** sekmesine tıklayın.
-2.  En son sürüme ait `QruxOptimizer-Release.zip` dosyasını indirin ve klasöre çıkartın.
-3.  `.exe` dosyasına sağ tıklayıp **"Yönetici Olarak Çalıştır"** seçeneğini seçin. *(Sistem çekirdeğine ve DNS ayarlarına müdahale edildiği için yönetici izni zorunludur).*
-4.  Açılan menüden yapmak istediğiniz işlemi seçin ve arkanıza yaslanın.
+`WSearch` kapanınca Başlat menüsünde ve Dosya Gezgini'nde arama yavaşlar.
 
-## 👨‍💻 Geliştiriciler İçin (Şeffaflık Raporu)
+## Geri alma nasıl çalışır
 
-Aracın arka planda ne yaptığını merak edenler `main.cpp` dosyasını inceleyebilir. Uygulamanın müdahale ettiği temel kayıt defteri (Registry) anahtarları şunlardır:
-* `NetworkThrottlingIndex` -> `0xFFFFFFFF`
-* `TCPNoDelay` -> `1`
-* `SystemResponsiveness` -> `0`
-* `GPU Priority` -> `8`
-* `Priority` -> `6`
+- Bir ayar değişmeden önce eski değeri `HKLM\SOFTWARE\QruxNetworkOptimizer\Backup` altına yazılır. Yedek alınamazsa ayar değiştirilmez.
+- **4. seçenek** her ayarı bu kayda döndürür: kayıt defteri değerleri, elle girdiğin DNS ve servislerin açılış türü.
+- Aynı seçeneği iki kez çalıştırsan da ilk yedek korunur.
+- Her adımdan sonra değer yeniden okunur. Geri alınamayan bir şey olursa `[HATA]` yazar ve yedeğini silmez.
+- Temizlenen DNS önbelleği geri gelmez, Windows onu kendiliğinden yeniden doldurur.
+- DNS'i değiştirilen ağ kartı bağlı değilse geri alma onu atlar. Bağlanıp yeniden çalıştır.
 
-> **⚠️ SmartScreen Uyarısı Hakkında:**
-> Bu proje bağımsız bir açık kaynak yazılımı olduğu ve ücretli bir dijital imza sertifikasına (Code Signing) sahip olmadığı için, Windows Defender veya SmartScreen indirirken "Bilinmeyen Yayıncı" uyarısı verebilir. Bu uyarıyı geçmek için **"Ek Bilgi" -> "Yine de Çalıştır"** diyebilirsiniz. Koda güvenmiyorsanız, projeyi indirip kendi derleyicinizle (g++) derlemekte özgürsünüz.
+**1.x sürümünü kullandıysan:** o sürüm yedek almıyordu. Önce bir kez **5. seçenek** ile Windows varsayılanlarına dön. Bu seçenek elle girdiğin DNS'i de siler.
 
---- | Trust and Freedom.
+## Kurulum
+
+1. [Releases](https://github.com/ozgurcagan/Qrux-Network-Optimizer/releases/latest) sayfasından `QruxNetworkOptimizer.exe` dosyasını indir.
+2. Sağ tıkla, **Yönetici olarak çalıştır**'ı seç.
+
+Dosya dijital olarak imzalı değil, bu yüzden SmartScreen uyarı verebilir. İndirdiğin dosyayı yanındaki `.sha256` ile karşılaştırabilir ya da kendin derleyebilirsin (MinGW-w64):
+
+```bash
+g++ main.cpp -o QruxNetworkOptimizer.exe -std=c++17 -O2 -s -static -liphlpapi
+```
+
+## Komut satırı
+
+```text
+QruxNetworkOptimizer.exe --network | --system | --undo | --defaults | --status
+```
+
+Hata olursa çıkış kodu 1 olur.
+
+## Test
+
+Her değişiklikte [GitHub Actions](.github/workflows/build.yml) programı derler ve bir Windows sunucusunda dener: ayarları uygular, geri alır ve bilgisayarın ilk hâline döndüğünü tek tek karşılaştırır. Test [tests/windows-test.ps1](tests/windows-test.ps1) içinde. Ping ya da FPS kazancı ölçülmüyor.
+
+## English
+
+Run as administrator and pick an option: network settings (throttling index, QoS reserve, Cloudflare DNS), system settings (game task priority, disables `DiagTrack` and `WSearch`), ping test, undo, Windows defaults, or show current values.
+
+Every old value is saved under `HKLM\SOFTWARE\QruxNetworkOptimizer\Backup` before it changes, and undo restores exactly that, including manually set DNS servers. If a backup can't be written, the setting is left alone. Each step is read back and errors are reported.
+
+If you used version 1.x, run option 5 once first, because that version kept no backup. It also clears manually set DNS.
