@@ -20,7 +20,7 @@ jobs:
 
       - name: Build
         shell: cmd
-        run: g++ main.cpp -o QruxNetworkOptimizer.exe -std=c++17 -Wall -Wextra -O2 -s -static -liphlpapi
+        run: build.cmd
 
       - name: Apply and undo on real Windows
         shell: pwsh

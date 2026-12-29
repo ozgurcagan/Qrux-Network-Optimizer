@@ -1,13 +1,9 @@
-## 2.0.0
+## 2.1.0
 
-**Geri alma artık gerçekten eski ayarlarına döner.**
+- Artık pencereli bir program. Her ayarın ne yaptığı ve şu anki değeri görünür, istediğini açıp uygularsın.
+- Tek bir ayarı ya da hepsini eski hâline döndürebilirsin.
+- Türkçe ve İngilizce, açık ve koyu tema.
+- Ping testi ortalama, en düşük ve en yüksek değeri gösterir.
+- Komut satırı seçenekleri duruyor, `--ping` eklendi. Eski metin menüsü kalktı.
 
-- Her ayarın eski değeri değişmeden önce kaydedilir: kayıt defteri, elle girilmiş DNS ve servislerin durumu. Geri alma bu kayda döner.
-- Aynı seçeneği iki kez çalıştırsan da ilk ayarların korunur.
-- Her adımda sonuç okunup kontrol edilir. Olmayan bir şeye "başarılı" yazmaz.
-- DNS yalnızca internete çıkan kablolu ve Wi-Fi kartlarda değişir. VPN kartlarına dokunmaz.
-- İşe yaramayan ayarlar çıkarıldı: MSMQ `TCPNoDelay`, `GPU Priority` ve `SystemResponsiveness=0`.
-- Winsock sıfırlaması çıkarıldı, çünkü geri alınamıyordu.
-- Menüye "Windows varsayılanlarına dön" ve "şu anki değerler" eklendi. Komut satırından da çalışır.
-
-**1.x kullandıysan:** o sürüm eski ayarlarını kaydetmiyordu. Bir kez 5. seçeneği çalıştır, sonra devam et. Bu seçenek elle girdiğin DNS'i de siler.
+Yedek alma ve geri alma 2.0.0 ile aynı, 2.0.0'ın aldığı yedekler de tanınır.
